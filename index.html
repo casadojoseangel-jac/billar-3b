@@ -339,6 +339,9 @@ function openSeqTrainer(s){
     <div class="row" style="margin-top:10px">
       <button class="btn" id="sq-next">Saltar →</button>
     </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" id="sq-row">⏭ Siguiente posición de esta serie (fila Excel)</button>
+    </div>
     <div id="sq-notes" class="notes hidden"></div>
   </div>`;
   playClip(s.v,s.ps,s.pe);
@@ -347,6 +350,7 @@ function openSeqTrainer(s){
   $('#sq-tap').onclick=ppToggle;
   $('#sq-pp').onclick=ppToggle;
   $('#sq-nx').onclick=()=>{SESSIONIDX++;destroyPlayer();showSessionItem()};
+  $('#sq-row').onclick=()=>{ const i=DB.seqs.findIndex(x=>x.id===currentSeq.id); const nx=DB.seqs[i+1]; if(!nx){ toast('No hay más filas en el listado'); return; } destroyPlayer(); openSeqTrainer(nx); };
   window.__syncPlayBtn=ppSync;
   if(window.__syncTimer) clearInterval(window.__syncTimer);
   window.__syncTimer=setInterval(()=>{ if(document.getElementById('sq-pp')) window.__syncPlayBtn(); else clearInterval(window.__syncTimer); },700);
