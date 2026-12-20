@@ -585,5 +585,5 @@ fetch('data.json').then(r=>r.json()).then(j=>{DB=j; updateDue(); render();})
   .catch(e=>{$('#main').innerHTML='<p class="mut">Error cargando datos: '+e+'</p>'});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
-<style>#sq-next{display:none}</style><script>(function(){var b=document.getElementById("sq-rowp");if(b)b.onclick=function(){try{var i=DB.seqs.findIndex(function(x){return x.id===currentSeq.id});if(i<=0){toast("No hay fila anterior");return;}destroyPlayer();openSeqTrainer(DB.seqs[i-1]);}catch(e){}};})();</script></body>
+<style>#sq-next{display:none}</style><script>document.addEventListener("click",function(e){var t=e.target;if(t&&t.id==="sq-rowp"){try{var i=DB.seqs.findIndex(function(x){return x.id===currentSeq.id});if(i<=0){toast("No hay fila anterior");return;}destroyPlayer();openSeqTrainer(DB.seqs[i-1]);}catch(err){}}});</script></body>
 </html>
