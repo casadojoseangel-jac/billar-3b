@@ -340,7 +340,7 @@ function openSeqTrainer(s){
       <button class="btn" id="sq-next">Saltar →</button>
     </div>
     <div class="row" style="margin-top:8px">
-      <button class="btn ghost" id="sq-row">⏭ Siguiente posición de esta serie (fila Excel)</button>
+      <button class="btn ghost" id="sq-rowp">⏮ Fila Excel anterior</button><button class="btn ghost" id="sq-row">⏭ Fila Excel siguiente</button>
     </div>
     <div id="sq-notes" class="notes hidden"></div>
   </div>`;
@@ -585,5 +585,5 @@ fetch('data.json').then(r=>r.json()).then(j=>{DB=j; updateDue(); render();})
   .catch(e=>{$('#main').innerHTML='<p class="mut">Error cargando datos: '+e+'</p>'});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
-</body>
+<style>#sq-next{display:none}</style><script>(function(){var b=document.getElementById("sq-rowp");if(b)b.onclick=function(){try{var i=DB.seqs.findIndex(function(x){return x.id===currentSeq.id});if(i<=0){toast("No hay fila anterior");return;}destroyPlayer();openSeqTrainer(DB.seqs[i-1]);}catch(e){}};})();</script></body>
 </html>
